@@ -1,0 +1,90 @@
+# 开屏广告缓存锁定规则：包名<TAB或空格>相对 /data/data/<包名>/ 的路径；@sdcard: 前缀 = 相对 /data/media/0/Android/data/<包名>/
+# 处理方式（v0.2.24，参考 Adguard-Home-For-Magisk-Mod 的 NoAdsService.sh / lingeringsound 去广告模块）：
+#   目录 → 清空后 chattr +i（空且不可变，App 写不进素材也删不掉）；文件 → 清空后 chattr +i。
+#   只锁上级目录已存在的路径；App 没装 / 目录还没生成就跳过，下次开机 / 改配置时再试。
+# 解锁：xgl run xiezhi unlock <包名>（chattr -i）
+# 以下条目摘自 liuzq2002/Adguard-Home-For-Magisk-Mod scripts/NoAdsService.sh（commit 0a0717ba），
+# 只保留名字明确是开屏 / 广告缓存的路径；会影响资源更新、配置文件（shared_prefs）、图片缓存的条目没有收录。
+# App 更新后路径可能变化：用 `xgl run xiezhi discover` 扫描候选，再在 App 里加自定义规则。
+tv.danmaku.bili                 files/splash2
+tv.danmaku.bili                 files/splash_top_view
+com.zhihu.android               files/ad
+com.autonavi.minimap            files/splash
+com.taobao.idlefish             @sdcard:files/splash_ad_assets
+com.taobao.idlefish             @sdcard:files/ad
+com.tencent.mobileqq            @sdcard:files/vas_ad
+com.netease.cloudmusic          @sdcard:cache/Ad
+cn.kuwo.player                  @sdcard:files/KuwoMusic/.screenad
+cn.kuwo.player                  @sdcard:files/KuwoMusic/.ad
+cn.damai                        files/ad_dir
+cn.missevan                     cache/splash
+com.sf.activity                 files/openScreenADsImg
+com.anjuke.android.app          cache/splash_ad
+com.mihoyo.hyperion             @sdcard:cache/splash
+com.umetrip.android.msky.app    files/ad
+ctrip.android.view              @sdcard:cache/CTADCache
+ctrip.android.view              files/CTAD
+com.hexin.plat.android          cache/splash_images
+com.cn21.ecloud                 files/ecloud_current_screenad.obj
+com.xiaomi.smarthome            files/sh_ads_file
+com.coolapk.market              @sdcard:files/TTCache
+com.coolapk.market              @sdcard:files/cachett_ad
+com.xingin.xhs                  @sdcard:cache/splash
+com.sina.weibo                  @sdcard:files/sina/weibo/storage/splash
+com.ximalaya.ting.android       @sdcard:files/splash_ad
+com.tencent.qqmusic             @sdcard:files/qqmusic/splash
+com.baidu.tieba                 @sdcard:files/tieba_splash
+com.dragon.read                 @sdcard:files/cachett_ad
+com.smile.gifmaker              @sdcard:cache/splash_ad
+com.hupu.games                  files/splash_ad
+com.baidu.netdisk               @sdcard:files/TTCache
+com.sankuai.meituan             cache/splash_ad
+com.xunmeng.pinduoduo           files/splash_ad
+# v0.7.0 扩充：高频国内应用明确开屏/广告缓存路径（仅目录/缓存，不动配置与用户数据）
+com.taobao.taobao               files/ad
+com.taobao.taobao               @sdcard:files/splash_ad
+com.jingdong.app.mall           @sdcard:cache/splash
+com.jingdong.app.mall           cache/ad
+com.ss.android.ugc.aweme        @sdcard:files/splashad
+com.ss.android.ugc.aweme        @sdcard:cache/splash
+com.ss.android.article.news     @sdcard:files/splashad
+com.ss.android.auto             @sdcard:files/splashad
+me.ele                          cache/splash_ad
+com.cainiao.wireless            files/splash_ad
+com.alibaba.android.rimet       files/splash_ad
+cn.wps.moffice_eng              @sdcard:cache/splash_ad
+cn.wps.moffice_eng              @sdcard:files/TTCache
+com.baidu.BaiduMap              files/splash
+com.qiyi.video                  @sdcard:files/app/ad
+com.tencent.qqlive              @sdcard:files/ad
+com.youku.phone                 @sdcard:files/ad_cache
+com.kugou.android               @sdcard:files/kugou/ad
+com.dragon.read                 @sdcard:files/TTCache
+com.qidian.QDReader             files/splash_ad
+com.smzdm.client.android        cache/splash_ad
+com.dianping.v1                 cache/splash_ad
+com.shizhuang.duapp             cache/splash_ad
+com.douban.frodo                cache/splash_ad
+com.quark.browser               files/splash_ad
+com.MobileTicket                cache/splash_ad
+# v2.1.5 扩充：汽水音乐及 2025-2026 主流字节穿山甲 / 优量汇 / 快手联盟开屏缓存路径
+com.luna.music                  files/splashad
+com.luna.music                  files/pangle_p
+com.luna.music                  cache/splash_ad
+com.luna.music                  @sdcard:files/TTCache
+com.luna.music                  @sdcard:files/pangle_p
+com.luna.music                  @sdcard:cache/splash
+com.ss.android.ugc.aweme        files/pangle_p
+com.ss.android.ugc.aweme        @sdcard:files/TTCache
+com.dragon.read                 files/pangle_p
+com.dragon.read                 files/splashad
+com.netease.cloudmusic          files/splash_ad
+com.netease.cloudmusic          @sdcard:files/netease/cloudmusic/Ad
+tv.danmaku.bili                 files/splash_ad
+tv.danmaku.bili                 cache/splash
+com.xingin.xhs                  files/splash_ad
+com.xingin.xhs                  cache/splash_ad
+com.zhihu.android               files/splash_ad
+com.zhihu.android               @sdcard:cache/splash
+com.coolapk.market              files/pangle_p
+com.coolapk.market              cache/splash_ad
